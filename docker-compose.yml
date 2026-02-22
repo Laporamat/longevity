@@ -1,0 +1,33 @@
+services:
+  py-service:
+    build:
+      context: .
+      dockerfile: backend/py/Dockerfile
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - DB_NAME=${DB_NAME}
+    ports:
+      - "8001:8001"
+  planner-java:
+    build:
+      context: .
+      dockerfile: backend/java/Dockerfile
+    environment:
+      - PLANNER_PORT=50051
+    ports:
+      - "50051:50051"
+  go-api:
+    build:
+      context: .
+      dockerfile: backend/go/Dockerfile
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - DB_NAME=${DB_NAME}
+      - PORT=8000
+      - PY_SERVICE_URL=http://py-service:8001
+      - PLANNER_GRPC_ADDR=planner-java:50051
+    ports:
+      - "8000:8000"
+    depends_on:
+      - py-service
+      - planner-java

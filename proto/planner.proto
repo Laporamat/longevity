@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package longevity.planner.v1;
+
+option java_multiple_files = true;
+option java_package = "com.longevity.planner.v1";
+option java_outer_classname = "PlannerProto";
+option go_package = "longevity/plannerpb";
+
+message PlanRequest {
+  string user_id = 1;
+  string country = 2;
+  string country_name = 3;
+  double life_expectancy = 4;
+  double mortality_under5 = 5;
+  double health_spend_per_capita = 6;
+  double obesity18_plus = 7;
+  double population = 8;
+}
+
+message PlanReply {
+  repeated string short_term = 1;
+  repeated string long_term = 2;
+}
+
+service Planner {
+  rpc Plan(PlanRequest) returns (PlanReply);
+}
+
